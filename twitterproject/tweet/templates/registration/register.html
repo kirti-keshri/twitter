@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load tailwind_filters %}
+{% block content %}
+<h2 class="text-center font-bold text-indigo-400">Register Form</h2>
+ <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button class="bg-blue-500 rounded-lg text-white px-3 py-2 ">Register Here</button>
+ </form>
+ <p class="text-whiite ">Already have an account ? <a href="{% url 'login' %}">Login Here</a></p>
+{% endblock %}

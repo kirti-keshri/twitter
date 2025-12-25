@@ -38,8 +38,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "tweet.apps.TweetConfig"
+    "tweet.apps.TweetConfig",
+    "crispy_forms",
+    "crispy_tailwind",
 ]
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "tailwind"
+
+CRISPY_TEMPLATE_PACK = "tailwind"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -131,3 +137,9 @@ MEDIA_ROOT ="os.path.join(BASE_DIR,'media')"
 #css js html files static folder mai rkh sakte jisse badd serve krsakte h
 STATIC_URL ='static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR,'static')]
+
+# AUTHENTICATION KAI LIYE 
+LOGIN_URL = '/accounts/login'
+LOGIN_REDIRECT_URL = '/tweet/'
+
+

@@ -15,12 +15,20 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from django.conf import settings
 from django.conf.urls.static import static
 from tweet.views import *
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("",index,name="home")
+    path("",index,name="home"),
+    path("tweet/",tweet_list,name="tweet_list"),
+    path("create/",tweet_create,name="tweet_create"),
+    path("edit/<int:tweet_id>/",tweet_edit,name="tweet_edit"),
+    path("delete/<int:tweet_id>/",tweet_delete,name="tweet_delete"),
+    path('accounts/',include('django.contrib.auth.urls')),
+    path("register/",register,name="register"),
+    path("logout/",user_logout,name="user_logout")
 ]+ static(settings.MEDIA_URL,document_root = settings.MEDIA_ROOT)

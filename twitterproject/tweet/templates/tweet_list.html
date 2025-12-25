@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title%}
+tweet
+{% endblock %}
+
+{% block content %}
+<h1 class="text-white mt-5 text-xl text-center "> Welcome to django project </h1>
+<a href="{% url 'tweet_create' %}"
+    class="bg-blue-600 text-white rounded text-semibold text-center px-3 py-2 m-3 ml-10 items-center">Create A Tweet</a>
+<div class="grid grid-cols-4 gap-4  m-5 ml-20 ">
+    {% for tweet in tweets %}
+    <div class="border-slate-700 border-2 pb-3 rounded-lg">
+        <div class="w-full">
+            <img src="{{tweet.image.url}}" alt="" class="rounded-t-lg object-cover h-full w-full">
+        </div>
+        <div class="px-2  ">
+            <h5 class="text-md text-white mt-2 font-semibold">{{tweet.user.username}}</h5>
+            <p class="mb-2 text-lg text-indigo-400 italic ">{{tweet.text}}</p>
+            {% if tweet.user == user %}
+            <a href="{% url 'tweet_edit' tweet.id %}"
+                class="bg-yellow-400  px-2 py-1 rounded-lg font-semibold  mt-2">Edit</a>
+            <a href="{% url 'tweet_delete' tweet.id %}"
+                class="bg-red-500 px-2 py-1 rounded-lg font-semibold  mt-2">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
